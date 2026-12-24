@@ -1,0 +1,22 @@
+# Yerel ayarlar ve özel kimlik bilgileri yayımlanmaz.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*serviceAccount*.json
+*service-account*.json
+*firebase-adminsdk*.json
+client_secret*.json
+
+# Düzenleyici, işletim sistemi ve geçici dosyalar
+.vscode/
+.idea/
+node_modules/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Kullanıcıya özel yerel kurulum notu
+FIREBASE-KURULUM.md

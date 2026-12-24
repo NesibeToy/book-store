@@ -1,0 +1,244 @@
+/* Ortak renkleri tek noktadan değiştirerek altı sayfayı birlikte güncelleyebiliriz. */
+:root {
+  --ink: #163e34;
+  --green: #216448;
+  --cream: #f8f3e7;
+  --line: #dee4dc;
+}
+
+/* Padding ve kenarlık, verilen genişliğin içinde kalır. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fffefa;
+  color: var(--ink);
+  font: 16px/1.55 "Segoe UI", Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  width: min(90%, 1180px);
+  margin: 0 auto;
+}
+
+/* Kısa sayfalarda main boş alanı doldurur ve alt bilgiyi aşağı iter. */
+main { flex: 1; padding: 32px 0 64px; }
+section + section { margin-top: 44px; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+/* Klavyeyle ilerlerken hangi bağlantının veya kontrolün seçildiğini gösterir. */
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+input[aria-invalid="true"] { border-color: #92341d; }
+p { color: #52645b; margin: 12px 0 20px; }
+h1, h2, h3 { margin: 0; font-family: Georgia, serif; line-height: 1.15; }
+h1 { font-size: clamp(32px, 4vw, 46px); }
+h2 { font-size: clamp(24px, 3vw, 34px); }
+footer { border-top: 1px solid var(--line); text-align: center; padding: 24px; }
+
+/* Flexbox, logo ile menüyü ve bölüm başlığı ile bağlantıyı iki uca yerleştirir. */
+header { border-bottom: 1px solid var(--line); background: white; }
+.bar, .heading, nav, nav a, .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bar, .heading { justify-content: space-between; }
+.bar { padding: 20px 0; }
+.brand { font: bold 26px Georgia, serif; }
+nav { gap: clamp(18px, 3vw, 44px); flex-wrap: wrap; justify-content: center; }
+nav a, #logout, .grid button, fieldset button { min-height: 44px; }
+nav a, .heading a { font-size: 15px; font-weight: 600; gap: 6px; }
+nav a:hover, nav a[aria-current], .heading a:hover {
+  text-decoration: underline 2px;
+  text-underline-offset: 7px;
+}
+#account-link { border: 1px solid var(--green); padding: 8px 18px; border-radius: 24px; }
+#logout { margin: 0; padding: 9px 14px; border-radius: 24px; font-size: 14px; }
+#logout[hidden], #logout-error:empty, #auth-message:empty, #setup:empty { display: none; }
+#welcome, .account, #cart-status { overflow-wrap: anywhere; }
+#logout-error, #auth-message.error, #cart-error { color: #92341d; }
+#auth-message { font-weight: 600; }
+.account h1 { margin-bottom: 20px; }
+.account .secondary { background: white; color: var(--ink); border-color: var(--green); }
+.account .switch { background: transparent; color: var(--green); border: 0; padding: 8px 0; text-decoration: underline; }
+.account .secondary:enabled:hover, .account .switch:enabled:hover { background: #e1eee7; }
+#profile strong { display: block; color: var(--ink); }
+
+/* Tanıtım metni ile çizim, geniş ekranlarda yan yana durur. */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  background: var(--cream);
+  border-radius: 22px;
+  padding: 32px 4% 32px 6%;
+}
+.hero h1 { font-size: clamp(38px, 5.2vw, 70px); line-height: 1.06; letter-spacing: -0.04em; }
+em { color: var(--green); }
+.hero p { font-size: 17px; margin: 20px 0 26px; }
+.hero img { width: 100%; }
+
+.button, button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--green);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 23px;
+}
+.button span { font-size: 23px; line-height: 1; }
+.button:hover, button:enabled:hover { background: var(--ink); cursor: pointer; }
+#cart-count { white-space: nowrap; }
+
+/* CSS Grid kartları eşit sütunlara böler. Flexbox her kartın içeriğini
+   dikey sıralar. Fiyatın üstündeki otomatik boşluk fiyatları hizalar. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px 22px;
+  margin-top: 24px;
+}
+.grid article { display: flex; flex-direction: column; }
+.grid h3, .grid h2, .item h2 { font-size: 21px; margin-top: 14px; }
+.grid p { margin: 5px 0 10px; }
+.grid strong { margin-top: auto; }
+.cover {
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  padding: 26px 0;
+}
+.cover img {
+  width: 58%;
+  box-shadow: 4px 8px 12px #281d1238, 1px 2px 3px #281d1244;
+  border-radius: 2px 4px 4px 2px;
+}
+a.cover:hover { outline: 2px solid var(--green); }
+
+/* API kapakları farklı boyutlarda gelir. Sabit alan ve contain ile
+   görseller kırpılmadan hizalanır, uzun başlıklar sütundan taşmaz. */
+.catalog article { min-width: 0; overflow-wrap: anywhere; }
+.catalog .cover {
+  aspect-ratio: 1 / 1.06;
+  padding: 0;
+  background: #f5e8dc;
+  text-align: center;
+}
+.catalog article:nth-child(4n+2) .cover { background: #e4ebee; }
+.catalog article:nth-child(4n+3) .cover { background: #f7efd9; }
+.catalog article:nth-child(4n+4) .cover { background: #e1eee7; }
+.catalog .cover img {
+  width: 60%;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  box-shadow: none;
+  filter: drop-shadow(3px 6px 5px #281d1238);
+}
+.catalog strong + a { margin-top: 8px; text-decoration: underline; color: var(--green); }
+#status:empty { display: none; }
+.detail { display: grid; grid-template-columns: 38% 1fr; gap: 6%; align-items: center; }
+.detail strong { display: block; font-size: 24px; }
+.detail[hidden], #cart-error:empty, #cart-status:empty { display: none; }
+.detail, .item { overflow-wrap: anywhere; }
+.detail small { display: block; color: #52645b; }
+.detail .cover, .item .cover { background: var(--cream); text-align: center; }
+.detail .cover { min-height: 250px; }
+.detail .cover img { max-height: 480px; object-fit: contain; }
+
+/* Mağaza, sepet ve giriş sayfasındaki kontroller aynı ölçü ve renkleri kullanır. */
+.filters { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+label { display: block; font-weight: 600; }
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  font: inherit;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+button { margin-top: 14px; }
+button:disabled, input:disabled, select:disabled {
+  background: #edf0ec;
+  color: #59675f;
+  cursor: not-allowed;
+}
+.note { font-size: 15px; }
+.account {
+  width: min(100%, 460px);
+  margin: 0 auto;
+  padding: 30px;
+  border-radius: 16px;
+  background: var(--cream);
+}
+fieldset { min-width: 0; border: 0; margin: 0; padding: 0; }
+fieldset label { margin-bottom: 12px; }
+fieldset button { width: 100%; border: 1px solid var(--line); }
+/* Kapak, kitap bilgileri, adet, satır toplamı ve kaldırma düğmesi. */
+.item {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) auto minmax(90px, 15%) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.item .cover { padding: 10px 0; min-height: 110px; font-size: 14px; }
+.item .cover img { width: 76%; aspect-ratio: 2 / 3; object-fit: contain; }
+.item h2 { margin: 0; }
+.item p { margin: 5px 0; }
+.quantity { display: flex; align-items: center; gap: 10px; }
+.item button { margin: 0; padding: 8px 12px; min-height: 44px; min-width: 44px; }
+.item .remove { color: #963f2d; background: transparent; text-decoration: underline; }
+.item .remove:hover { background: var(--cream); }
+.total { text-align: right; font-size: 20px; }
+.total strong { margin-left: 20px; color: var(--ink); }
+
+/* Responsive tasarımda aynı içerik ekran genişliğine uyarlanır.
+   Medya sorguları, yer daraldığında menüyü alta alır ve sütun sayısını azaltır. */
+@media (max-width: 1050px) {
+  .bar { flex-direction: column; }
+}
+@media (min-width: 851px) and (max-width: 1023px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 850px) {
+  .item { grid-template-columns: 100px 1fr auto; gap: 12px; }
+  .item .cover { grid-row: span 2; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Telefonlarda metin ve görsel alt alta gelir. Menü bağlantıları görünür kalır. */
+@media (max-width: 680px) {
+  main { padding-top: 20px; }
+  nav { gap: 4px 10px; }
+  nav a, .heading a { font-size: 13px; }
+  nav img { display: none; }
+  #account-link, #logout { padding: 5px 10px; font-size: 13px; }
+  .hero, .detail, .filters { grid-template-columns: 1fr; gap: 18px; }
+  .hero { text-align: center; padding: 32px 6% 12px; }
+  .hero img { max-width: 360px; margin: auto; }
+  .hero p { font-size: 16px; margin: 14px 0 18px; }
+  .heading { flex-wrap: wrap; }
+  .grid { gap: 22px 12px; }
+  .grid h3, .grid h2 { font-size: 18px; }
+  .grid button { padding: 10px 4px; font-size: 14px; }
+  .catalog strong + a { display: flex; align-items: center; min-height: 44px; font-size: 14px; }
+  .detail button { width: 100%; }
+  .cover img { width: 72%; max-width: 220px; }
+  .cover { padding: 18px 0; }
+  .item { grid-template-columns: 80px minmax(0, 1fr); }
+  .item .cover { grid-row: auto; }
+  .item strong { grid-column: 1 / -1; grid-row: 3; padding-right: 80px; }
+  .quantity { grid-column: 1 / -1; justify-content: center; flex-wrap: wrap; }
+  .item .remove { grid-column: 2; grid-row: 3; justify-self: end; }
+  .total { font-size: 18px; overflow-wrap: anywhere; }
+  .account { padding: 20px; }
+}

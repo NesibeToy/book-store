@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <title>Kürk Mantolu Madonna</title>
+  <rect width="200" height="300" fill="#af3526"/>
+  <g fill="#ffe8bd" text-anchor="middle" font-family="Georgia, serif">
+    <text x="100" y="32" font-size="13" letter-spacing="1">Sabahattin Ali</text>
+    <text x="100" y="70" font-size="25" font-weight="bold">Kürk Mantolu</text>
+    <text x="100" y="101" font-size="25" font-weight="bold">Madonna</text>
+  </g>
+  <circle cx="102" cy="195" r="74" fill="#e38b58"/>
+<path fill="#231f22" d="M20 300Q17 244 63 224Q25 197 62 149Q112 100 144 158L114 222Q178 231 191 300"/>
+<path fill="#f3c79a" d="M133 159Q134 181 149 190L139 193Q142 220 119 213L115 238L84 214L97 189Q119 189 133 159"/>
+<path fill="#231f22" d="M41 174Q82 80 151 158Q178 169 171 177Q83 168 23 207Q9 201 41 174"/>
+<path fill="#711e1f" d="M27 300Q34 238 71 224L129 281L149 236L197 300"/>
+  <rect width="6" height="300" fill="#000" opacity=".19"/>
+  <rect x="10" y="9" width="181" height="282" fill="none" stroke="#ffe8bd" opacity=".6"/>
+</svg>

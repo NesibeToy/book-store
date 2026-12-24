@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <title>Beyaz Geceler</title>
+  <rect width="200" height="300" fill="#142a44"/>
+  <g fill="#f6dfa9" text-anchor="middle" font-family="Georgia, serif">
+    <text x="100" y="32" font-size="13" letter-spacing="1">Fyodor Dostoyevski</text>
+    <text x="100" y="70" font-size="31" font-weight="bold">Beyaz</text>
+    <text x="100" y="101" font-size="31" font-weight="bold">Geceler</text>
+  </g>
+  <circle cx="129" cy="158" r="36" fill="#f8dda0"/>
+<path fill="#456582" d="M0 198L17 189V171H38V197H48L56 136L64 193H87V184H105V200H140V189H162V174H180V198H200V300H0"/>
+<path fill="#091b32" d="M0 202Q106 184 200 210V251H182Q170 217 150 244H131Q87 196 51 247H32Q16 219 0 254"/>
+<path stroke="#edcc87" stroke-width="2" d="M74 242h38m-44 8h51m-42 9h18m-4 9h32m-51 7h40m-23 9h19"/>
+<path fill="#091b32" d="M0 252L51 300H0M200 231L137 300H200"/>
+<path stroke="#faf1ca" stroke-dasharray="2 18 1 16" d="M11 115H185M25 133H90M7 150H100"/>
+  <rect width="6" height="300" fill="#000" opacity=".19"/>
+  <rect x="10" y="9" width="181" height="282" fill="none" stroke="#f6dfa9" opacity=".6"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <title>Dönüşüm</title>
+  <rect width="200" height="300" fill="#e7a329"/>
+  <g fill="#241f19" text-anchor="middle" font-family="Georgia, serif">
+    <text x="100" y="32" font-size="13" letter-spacing="1">Franz Kafka</text>
+    <text x="100" y="80" font-size="33" font-weight="bold">Dönüşüm</text>
+  </g>
+  <circle cx="100" cy="188" r="79" fill="#f4c454"/>
+<g transform="rotate(15 100 190)" stroke="#251f1a" fill="#251f1a">
+<path fill="none" stroke-width="4" d="M81 165L55 148L40 102M72 192L36 186L13 212M76 212L51 235L42 280M119 165L145 148L160 102M128 192L164 186L187 212M124 212L149 235L158 280M95 142Q92 107 69 105M105 142Q108 107 131 105"/>
+<ellipse cx="100" cy="148" rx="20" ry="17"/><ellipse cx="100" cy="198" rx="39" ry="56"/>
+<path fill="none" stroke="#e9aa36" stroke-width="2" d="M64 175Q100 163 136 175M100 170V254M75 193Q68 211 87 232"/>
+</g>
+  <rect width="6" height="300" fill="#000" opacity=".19"/>
+  <rect x="10" y="9" width="181" height="282" fill="none" stroke="#241f19" opacity=".6"/>
+</svg>

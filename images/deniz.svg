@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300">
+  <title>Denizler Altında Yirmi Bin Fersah</title>
+  <rect width="200" height="300" fill="#095058"/>
+  <g fill="#ffe5a1" text-anchor="middle" font-family="Georgia, serif">
+    <text x="100" y="32" font-size="13" letter-spacing="1">Jules Verne</text>
+    <text x="100" y="70" font-size="21" font-weight="bold">Denizler Altında</text>
+    <text x="100" y="95" font-size="21" font-weight="bold">Yirmi Bin Fersah</text>
+  </g>
+  <circle fill="#e9b959" cx="100" cy="176" r="56"/>
+<path fill="#092c39" d="M38 168Q105 147 164 174Q115 188 38 168M85 159V149H109V159M41 168L28 155V179"/>
+<path fill="#378e88" d="M0 170Q49 211 100 185T200 175V300H0"/>
+<path fill="#0a3b43" d="M0 195Q35 179 101 208T200 183V300H0"/>
+<path fill="none" stroke="#71b1a0" stroke-width="11" d="M-5 302C151 240 17 196 24 238S173 301 177 223S93 229 145 224M73 310Q65 270 200 260"/>
+  <rect width="6" height="300" fill="#000" opacity=".19"/>
+  <rect x="10" y="9" width="181" height="282" fill="none" stroke="#ffe5a1" opacity=".6"/>
+</svg>

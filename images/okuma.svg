@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 346">
+<!-- Kitaplar, kahve fincanı ve dallar aynı koordinat sistemi içinde çizilir. -->
+<defs>
+  <pattern id="paper" width="12" height="5" patternUnits="userSpaceOnUse">
+    <rect width="12" height="5" fill="#fff0cb"/>
+    <path d="M0 3H12" stroke="#dcb985" stroke-width=".8"/>
+  </pattern>
+  <path id="leaf" d="M0 0Q-12-40 39-61Q46-21 0 0"/>
+  <path id="star" d="M0-13Q2-1 10 0Q2 1 0 13Q-2 1-10 0Q-2-1 0-13" fill="#cf8836"/>
+</defs>
+<circle cx="274" cy="177" r="151" fill="#f2dfb7"/>
+<ellipse cx="280" cy="303" rx="242" ry="14" fill="#e2d3b1"/>
+<use href="#star" x="92" y="96"/><use href="#star" x="354" y="67"/>
+<use href="#star" x="317" y="106"/><use href="#star" x="490" y="198"/>
+<g stroke="#254e3a" fill="none" stroke-width="3">
+  <path d="M412 233Q413 100 469 27M413 213Q415 133 357 100M415 214Q438 146 504 110"/>
+</g>
+<g fill="#245942">
+  <use href="#leaf" transform="translate(441 77) rotate(-8)"/>
+  <use href="#leaf" transform="translate(427 126) rotate(24)"/>
+  <use href="#leaf" transform="translate(422 135) rotate(-57)"/>
+  <use href="#leaf" transform="translate(399 150) rotate(-93) scale(.85)"/>
+  <use href="#leaf" transform="translate(464 137) rotate(39) scale(.85)"/>
+  <use href="#leaf" transform="translate(432 178) rotate(58) scale(.82)"/>
+</g>
+<g fill="#66825a">
+  <use href="#leaf" transform="translate(440 86) rotate(-52) scale(.72)"/>
+  <use href="#leaf" transform="translate(436 96) rotate(45) scale(.81)"/>
+  <use href="#leaf" transform="translate(387 130) rotate(-58) scale(.71)"/>
+  <use href="#leaf" transform="translate(452 149) rotate(-26) scale(.56)"/>
+</g>
+<path fill="#c76542" d="M383 189H448Q439 211 459 231Q489 268 452 300Q416 310 378 300Q345 269 371 233Q391 211 383 189"/>
+<path fill="#ed9261" d="M387 189H427Q420 213 438 238Q454 266 430 303H383Q350 267 375 233Q393 211 387 189"/>
+<path stroke="#ffe2a3" stroke-width="4" fill="none" d="M364 253Q414 266 469 253M363 262Q414 275 470 262"/>
+<!-- Sırt ve sayfa desenleri -->
+<g stroke-linejoin="round">
+  <path fill="#194739" d="M83 250H362V304H83Q49 278 83 250"/>
+  <path fill="url(#paper)" stroke="#12392d" stroke-width="5" d="M195 253H366Q354 277 366 301H195Q170 278 195 253"/>
+  <path stroke="#edbc66" stroke-width="3" d="M96 255Q80 277 96 300M105 255Q89 277 105 300M168 255Q152 277 168 300"/>
+  <path fill="#efb356" d="M117 277l14-9 14 9-14 9z"/>
+  <g transform="rotate(3 217 230)">
+    <rect x="112" y="205" width="262" height="46" rx="14" fill="#ae4428"/>
+    <path fill="url(#paper)" stroke="#cc5934" stroke-width="5" d="M107 207H268Q285 227 268 249H107Q119 227 107 207"/>
+    <path stroke="#ffcf80" stroke-width="3" d="M293 209V247M300 209V247M349 209V247"/>
+    <path fill="#28604d" d="M150 221H176L164 267L154 254L138 265Z"/>
+  </g>
+  <g transform="rotate(-4 220 179)">
+    <rect x="71" y="154" width="264" height="49" rx="13" fill="#337060"/>
+    <path fill="url(#paper)" stroke="#255747" stroke-width="5" d="M177 156H343Q332 180 343 201H177Q157 180 177 156"/>
+    <path stroke="#ebbc6d" stroke-width="3" d="M90 158V199M96 158V199M149 158V199M155 158V199"/>
+    <path fill="#efb356" d="M110 179l12-10 12 10-12 10z"/>
+  </g>
+</g>
+<!-- Fincan -->
+<g transform="rotate(-4 220 150)">
+  <path fill="none" stroke="#ad672c" stroke-width="12" d="M264 96Q312 82 296 114Q290 126 260 129"/>
+  <path fill="#dc8a32" d="M153 84Q154 144 190 152H241Q274 140 274 84"/>
+  <path fill="#f2b74f" d="M153 84Q154 144 190 152H219Q250 140 252 84"/>
+  <ellipse cx="213" cy="84" rx="58" ry="10" fill="#643520" stroke="#ffd886" stroke-width="6"/>
+  <path fill="none" stroke="#fff2c8" stroke-width="5" stroke-linecap="round" d="M172 107Q174 122 184 130"/>
+</g>
+<path fill="none" stroke="#b4966e" stroke-width="3" stroke-linecap="round" d="M198 62C173 42 220 36 198 14M221 59C206 47 240 40 225 25"/>
+<path stroke="#356143" stroke-width="3" fill="none" d="M116 315Q62 292 22 232"/>
+<g fill="#537651">
+  <use href="#leaf" transform="translate(57 274) rotate(-77) scale(.86)"/>
+  <use href="#leaf" transform="translate(77 293) rotate(-111) scale(.86)"/>
+  <use href="#leaf" transform="translate(103 310) rotate(-134) scale(.8)"/>
+</g>
+</svg>

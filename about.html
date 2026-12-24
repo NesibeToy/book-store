@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+  <!-- Mobil tarayıcıda sayfa genişliği cihazın ekranına uyarlanır. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hakkımızda | Kitap Mağazası</title>
+  <!-- Göreli yol, proje bir alt klasörde yayımlandığında da çalışır. -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Ortak kitap modeli, kartlar ve sepet sayacı bu sırayla yüklenir. -->
+  <script defer src="js/api.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script type="module" src="js/auth.js"></script>
+</head>
+<body>
+  <!-- Ortak menüde aria-current, açık sayfayı ekran okuyuculara bildirir. -->
+  <header>
+    <div class="container bar">
+      <a class="brand" href="index.html"><img src="images/logo.svg" width="36" height="36" alt=""> Kitap Mağazası</a>
+      <nav aria-label="Ana menü" lang="en">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="cart.html"><img src="images/cart.svg" width="19" height="19" alt=""> <span lang="tr" id="cart-count">Sepetim (0)</span></a>
+        <a href="about.html" aria-current="page">About Us</a>
+        <a id="account-link" lang="tr" href="login.html"><img src="images/login.svg" width="19" height="19" alt=""> <span>Hesap</span></a>
+        <button id="logout" lang="tr" type="button" hidden>Çıkış Yap</button>
+      </nav>
+    </div>
+    <p class="container" id="logout-error" role="alert"></p>
+  </header>
+
+  <main class="container">
+    <!-- Ana sayfadaki çizim ve düzen burada da kullanılır. -->
+    <section class="hero">
+      <div>
+        <h1>Hakkımızda</h1>
+        <p>Kitap Mağazası, Türk ve dünya edebiyatından seçilmiş eserleri okurlarla buluşturan bir çevrimiçi kitapçıdır.</p>
+        <p>Bir klasiği yeniden okumak ya da yeni bir yazarla tanışmak isteyenler için kitapları kapakları, kısa tanıtımları ve fiyatlarıyla bir araya getiriyoruz.</p>
+      </div>
+      <img src="images/okuma.svg" alt="">
+    </section>
+  </main>
+
+  <footer>© Kitap Mağazası</footer>
+</body>
+</html>

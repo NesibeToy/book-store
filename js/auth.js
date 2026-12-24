@@ -1,5 +1,5 @@
 // Firebase Console → Project settings → General → Your apps → SDK setup and configuration.
-// Book Store web uygulamasının Firebase Console'dan alınan yapılandırması.
+// Ömür Kitapevi web uygulamasının Firebase Console'dan alınan yapılandırması.
 // Yalnızca genel web ayarları kullanılır. Servis hesabı veya özel anahtar eklemeyin.
 const firebaseConfig = {
   apiKey: "AIzaSyCvcssasDPo5Y1Dh-qwI9G8QDPHVJV5090",

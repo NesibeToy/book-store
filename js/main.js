@@ -179,7 +179,7 @@ if (detail) {
     message.textContent = translate("Kitap bulunamadı. Mağazadan bir kitap seçin.", "Book not found. Choose a book from the shop.");
   } else {
     message.textContent = "";
-    document.title = bookTitle(book) + translate(" | Kitap Mağazası", " | Bookstore");
+    document.title = bookTitle(book) + " | Ömür Kitapevi";
     document.querySelector("#book-title").textContent = bookTitle(book);
     document.querySelector("#book-author").textContent = book.author;
     document.querySelector("#book-description").textContent = translate(book.description, book.descriptionEn);

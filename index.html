@@ -5,11 +5,11 @@
   <link rel="icon" type="image/svg+xml" href="images/logo.svg">
   <!-- Mobil tarayıcıda sayfa genişliği cihazın ekranına uyarlanır. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ana Sayfa | Kitap Mağazası</title>
+  <title data-en="Home | Bookstore">Ana Sayfa | Kitap Mağazası</title>
   <!-- Göreli yol, proje bir alt klasörde yayımlandığında da çalışır. -->
   <link rel="stylesheet" href="css/style.css">
   <!-- defer, HTML okunduktan sonra dosyaları yazıldıkları sırayla çalıştırır. -->
-  <script defer src="js/api.js"></script>
+  <script defer src="js/books.js"></script>
   <script defer src="js/main.js"></script>
   <script defer src="js/cart.js"></script>
   <script type="module" src="js/auth.js"></script>
@@ -18,14 +18,16 @@
   <!-- Ortak menüde aria-current, açık sayfayı ekran okuyuculara bildirir. -->
   <header>
     <div class="container bar">
-      <a class="brand" href="index.html"><img src="images/logo.svg" width="36" height="36" alt=""> Kitap Mağazası</a>
-      <nav aria-label="Ana menü" lang="en">
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="shop.html">Shop</a>
-        <a href="cart.html"><img src="images/cart.svg" width="19" height="19" alt=""> <span lang="tr" id="cart-count">Sepetim (0)</span></a>
-        <a href="about.html">About Us</a>
-        <a id="account-link" lang="tr" href="login.html"><img src="images/login.svg" width="19" height="19" alt=""> <span>Hesap</span></a>
-        <button id="logout" lang="tr" type="button" hidden>Çıkış Yap</button>
+      <a class="brand" href="index.html"><img src="images/logo.svg" width="36" height="36" alt=""> <span data-en="Bookstore">Kitap Mağazası</span></a>
+      <nav aria-label="Ana menü">
+        <a href="index.html" aria-current="page"><span data-en="Home">Ana Sayfa</span></a>
+        <a href="shop.html"><span data-en="Shop">Mağaza</span></a>
+        <a href="cart.html"><img src="images/cart.svg" width="19" height="19" alt=""> <span id="cart-count">Sepetim (0)</span></a>
+        <a href="about.html"><span data-en="About Us">Hakkımızda</span></a>
+        <a id="account-link" href="login.html"><img src="images/login.svg" width="19" height="19" alt=""> <span data-en="Account">Hesap</span></a>
+        <button id="logout" type="button" hidden><span data-en="Log Out">Çıkış Yap</span></button>
+        <button id="language" type="button" lang="en">English</button>
+        <button id="theme" type="button" aria-label="Koyu tema" aria-pressed="false">☾</button>
       </nav>
     </div>
     <p class="container" id="logout-error" role="alert"></p>
@@ -35,25 +37,25 @@
     <!-- Tanıtım çizimi dekoratif olduğu için alt metni boş bırakıldı. -->
     <section class="hero">
       <div>
-        <h1>Her sayfada<br><em>yeni bir dünya.</em></h1>
-        <p id="welcome">Kitap dünyasına hoş geldiniz!</p>
-        <a class="button" href="shop.html">Kitapları Keşfet <span aria-hidden="true">→</span></a>
+        <h1><span data-en="A new world">Her sayfada</span><br><em data-en="on every page.">yeni bir dünya.</em></h1>
+        <p id="welcome"><span data-en="Welcome to the world of books!">Kitap dünyasına hoş geldiniz!</span></p>
+        <a class="button" href="shop.html"><span data-en="Explore Books">Kitapları Keşfet</span> <span aria-hidden="true">→</span></a>
       </div>
       <img src="images/okuma.svg" alt="">
     </section>
 
     <section>
       <div class="heading">
-        <h2>Öne Çıkan Kitaplar</h2>
-        <a href="shop.html">Tümünü Gör →</a>
+        <h2><span data-en="Featured Books">Öne Çıkan Kitaplar</span></h2>
+        <a href="shop.html"><span data-en="View All →">Tümünü Gör →</span></a>
       </div>
-      <p class="note">Fiyatlar örnektir.</p>
+      <p class="note"><span data-en="Prices are for demonstration purposes.">Fiyatlar örnektir.</span></p>
       <!-- main.js, Open Library kitaplarını bu alana yerleştirir. -->
-      <p id="status" role="status">Kitaplar yükleniyor…</p>
+      <p id="status" role="status"><span data-en="Loading books…">Kitaplar yükleniyor…</span></p>
       <div class="grid catalog" id="featured"></div>
     </section>
   </main>
 
-  <footer>© Kitap Mağazası</footer>
+  <footer>© <span data-en="Bookstore">Kitap Mağazası</span></footer>
 </body>
 </html>

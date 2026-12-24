@@ -5,11 +5,11 @@
   <link rel="icon" type="image/svg+xml" href="images/logo.svg">
   <!-- Mobil tarayıcıda sayfa genişliği cihazın ekranına uyarlanır. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Giriş ve Kayıt | Kitap Mağazası</title>
+  <title data-en="Login and Registration | Bookstore">Giriş ve Kayıt | Kitap Mağazası</title>
   <!-- Göreli yol, proje bir alt klasörde yayımlandığında da çalışır. -->
   <link rel="stylesheet" href="css/style.css">
   <!-- Ortak kitap modeli, kartlar ve sepet sayacı bu sırayla yüklenir. -->
-  <script defer src="js/api.js"></script>
+  <script defer src="js/books.js"></script>
   <script defer src="js/main.js"></script>
   <script defer src="js/cart.js"></script>
   <script type="module" src="js/auth.js"></script>
@@ -18,14 +18,16 @@
   <!-- Ortak menüde aria-current, açık sayfayı ekran okuyuculara bildirir. -->
   <header>
     <div class="container bar">
-      <a class="brand" href="index.html"><img src="images/logo.svg" width="36" height="36" alt=""> Kitap Mağazası</a>
-      <nav aria-label="Ana menü" lang="en">
-        <a href="index.html">Home</a>
-        <a href="shop.html">Shop</a>
-        <a href="cart.html"><img src="images/cart.svg" width="19" height="19" alt=""> <span lang="tr" id="cart-count">Sepetim (0)</span></a>
-        <a href="about.html">About Us</a>
-        <a id="account-link" lang="tr" href="login.html" aria-current="page"><img src="images/login.svg" width="19" height="19" alt=""> <span>Hesap</span></a>
-        <button id="logout" lang="tr" type="button" hidden>Çıkış Yap</button>
+      <a class="brand" href="index.html"><img src="images/logo.svg" width="36" height="36" alt=""> <span data-en="Bookstore">Kitap Mağazası</span></a>
+      <nav aria-label="Ana menü">
+        <a href="index.html"><span data-en="Home">Ana Sayfa</span></a>
+        <a href="shop.html"><span data-en="Shop">Mağaza</span></a>
+        <a href="cart.html"><img src="images/cart.svg" width="19" height="19" alt=""> <span id="cart-count">Sepetim (0)</span></a>
+        <a href="about.html"><span data-en="About Us">Hakkımızda</span></a>
+        <a id="account-link" href="login.html" aria-current="page"><img src="images/login.svg" width="19" height="19" alt=""> <span data-en="Account">Hesap</span></a>
+        <button id="logout" type="button" hidden><span data-en="Log Out">Çıkış Yap</span></button>
+        <button id="language" type="button" lang="en">English</button>
+        <button id="theme" type="button" aria-label="Koyu tema" aria-pressed="false">☾</button>
       </nav>
     </div>
     <p class="container" id="logout-error" role="alert"></p>
@@ -34,51 +36,51 @@
   <main class="container">
     <!-- Formları auth.js yönetir. Modül yüklenmeden şifre gönderilemez. -->
     <section class="account">
-      <h1 id="account-title">Giriş Yap</h1>
-      <p id="setup" class="note">Oturum kontrol ediliyor…</p>
+      <h1 id="account-title"><span data-en="Log In">Giriş Yap</span></h1>
+      <p id="setup" class="note"><span data-en="Checking session…">Oturum kontrol ediliyor…</span></p>
       <p id="auth-message" role="status"></p>
 
       <form id="login-form" method="post" novalidate>
         <fieldset disabled>
-          <label>E-posta
-            <input type="email" name="email" autocomplete="email" required>
+          <label><span data-en="Email">E-posta</span>
+            <input type="email" name="email" pattern=".+@.+[.].+" autocomplete="email" required>
           </label>
-          <label>Şifre
-            <input type="password" name="password" autocomplete="current-password" required>
+          <label><span data-en="Password">Şifre</span>
+            <input type="password" name="password" minlength="6" autocomplete="current-password" required>
           </label>
-          <button type="submit">Giriş Yap</button>
-          <button type="button" class="secondary" id="google">Google ile Giriş Yap</button>
-          <button type="button" class="switch" id="show-register">Hesabın yok mu? Kayıt Ol</button>
+          <button type="submit"><span data-en="Log In">Giriş Yap</span></button>
+          <button type="button" class="secondary" id="google"><span data-en="Sign In with Google">Google ile Giriş Yap</span></button>
+          <button type="button" class="switch" id="show-register"><span data-en="New here? Sign Up">Hesabın yok mu? Kayıt Ol</span></button>
         </fieldset>
       </form>
 
       <form id="register-form" method="post" novalidate hidden>
         <fieldset disabled>
-          <label>Ad Soyad
+          <label><span data-en="Full Name">Ad Soyad</span>
             <input name="fullName" autocomplete="name" required>
           </label>
-          <label>E-posta
-            <input type="email" name="email" autocomplete="email" required>
+          <label><span data-en="Email">E-posta</span>
+            <input type="email" name="email" pattern=".+@.+[.].+" autocomplete="email" required>
           </label>
-          <label>Şifre
+          <label><span data-en="Password">Şifre</span>
             <input type="password" name="password" autocomplete="new-password" minlength="6" required>
           </label>
-          <label>Şifre Tekrarı
+          <label><span data-en="Confirm Password">Şifre Tekrarı</span>
             <input type="password" name="confirmation" autocomplete="new-password" required>
           </label>
-          <button type="submit">Kayıt Ol</button>
-          <button type="button" class="switch" id="show-login">Zaten hesabın var mı? Giriş Yap</button>
+          <button type="submit"><span data-en="Sign Up">Kayıt Ol</span></button>
+          <button type="button" class="switch" id="show-login"><span data-en="Already have an account? Log In">Zaten hesabın var mı? Giriş Yap</span></button>
         </fieldset>
       </form>
 
       <!-- Burada yalnızca Firebase'in bildirdiği güncel kullanıcı gösterilir. -->
       <div id="profile" hidden>
-        <p>Ad Soyad <strong id="profile-name"></strong></p>
-        <p>E-posta <strong id="profile-email"></strong></p>
+        <p><span data-en="Full Name">Ad Soyad</span> <strong id="profile-name"></strong></p>
+        <p><span data-en="Email">E-posta</span> <strong id="profile-email"></strong></p>
       </div>
     </section>
   </main>
 
-  <footer>© Kitap Mağazası</footer>
+  <footer>© <span data-en="Bookstore">Kitap Mağazası</span></footer>
 </body>
 </html>

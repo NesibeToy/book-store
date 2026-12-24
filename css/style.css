@@ -4,6 +4,28 @@
   --green: #216448;
   --cream: #f8f3e7;
   --line: #dee4dc;
+  --page: #fffefa;
+  --surface: white;
+  --muted: #52645b;
+  --error: #92341d;
+  --button-text: white;
+  --hover: #e1eee7;
+  --disabled: #edf0ec;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #ecf5ef;
+  --green: #8bd5ae;
+  --cream: #20362f;
+  --line: #43594f;
+  --page: #111d19;
+  --surface: #192923;
+  --muted: #c1d2c9;
+  --error: #ffb5a3;
+  --button-text: #102d22;
+  --hover: #30483e;
+  --disabled: #35473f;
 }
 
 /* Padding ve kenarlık, verilen genişliğin içinde kalır. */
@@ -11,7 +33,7 @@
 
 body {
   margin: 0;
-  background: #fffefa;
+  background: var(--page);
   color: var(--ink);
   font: 16px/1.55 "Segoe UI", Arial, sans-serif;
   display: flex;
@@ -31,15 +53,15 @@ img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 /* Klavyeyle ilerlerken hangi bağlantının veya kontrolün seçildiğini gösterir. */
 :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
-input[aria-invalid="true"] { border-color: #92341d; }
-p { color: #52645b; margin: 12px 0 20px; }
+input[aria-invalid="true"] { border-color: var(--error); }
+p { color: var(--muted); margin: 12px 0 20px; }
 h1, h2, h3 { margin: 0; font-family: Georgia, serif; line-height: 1.15; }
 h1 { font-size: clamp(32px, 4vw, 46px); }
 h2 { font-size: clamp(24px, 3vw, 34px); }
 footer { border-top: 1px solid var(--line); text-align: center; padding: 24px; }
 
 /* Flexbox, logo ile menüyü ve bölüm başlığı ile bağlantıyı iki uca yerleştirir. */
-header { border-bottom: 1px solid var(--line); background: white; }
+header { border-bottom: 1px solid var(--line); background: var(--surface); }
 .bar, .heading, nav, nav a, .brand {
   display: flex;
   align-items: center;
@@ -48,7 +70,7 @@ header { border-bottom: 1px solid var(--line); background: white; }
 .bar, .heading { justify-content: space-between; }
 .bar { padding: 20px 0; }
 .brand { font: bold 26px Georgia, serif; }
-nav { gap: clamp(18px, 3vw, 44px); flex-wrap: wrap; justify-content: center; }
+nav { gap: clamp(12px, 2vw, 28px); flex-wrap: wrap; justify-content: center; }
 nav a, #logout, .grid button, fieldset button { min-height: 44px; }
 nav a, .heading a { font-size: 15px; font-weight: 600; gap: 6px; }
 nav a:hover, nav a[aria-current], .heading a:hover {
@@ -57,14 +79,27 @@ nav a:hover, nav a[aria-current], .heading a:hover {
 }
 #account-link { border: 1px solid var(--green); padding: 8px 18px; border-radius: 24px; }
 #logout { margin: 0; padding: 9px 14px; border-radius: 24px; font-size: 14px; }
+#language { margin: 0; padding: 9px 12px; border-radius: 24px; font-size: 14px; }
+#theme {
+  margin: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  font: 26px/1 "Segoe UI Symbol", sans-serif;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+#theme:hover { background: var(--hover); }
 #logout[hidden], #logout-error:empty, #auth-message:empty, #setup:empty { display: none; }
 #welcome, .account, #cart-status { overflow-wrap: anywhere; }
-#logout-error, #auth-message.error, #cart-error { color: #92341d; }
+#logout-error, #auth-message.error, #cart-error { color: var(--error); }
 #auth-message { font-weight: 600; }
 .account h1 { margin-bottom: 20px; }
-.account .secondary { background: white; color: var(--ink); border-color: var(--green); }
+.account .secondary { background: var(--surface); color: var(--ink); border-color: var(--green); }
 .account .switch { background: transparent; color: var(--green); border: 0; padding: 8px 0; text-decoration: underline; }
-.account .secondary:enabled:hover, .account .switch:enabled:hover { background: #e1eee7; }
+.account .secondary:enabled:hover, .account .switch:enabled:hover { background: var(--hover); }
 #profile strong { display: block; color: var(--ink); }
 
 /* Tanıtım metni ile çizim, geniş ekranlarda yan yana durur. */
@@ -87,7 +122,7 @@ em { color: var(--green); }
   justify-content: center;
   gap: 18px;
   background: var(--green);
-  color: white;
+  color: var(--button-text);
   font: inherit;
   font-weight: 600;
   border: 0;
@@ -135,6 +170,8 @@ a.cover:hover { outline: 2px solid var(--green); }
 .catalog article:nth-child(4n+2) .cover { background: #e4ebee; }
 .catalog article:nth-child(4n+3) .cover { background: #f7efd9; }
 .catalog article:nth-child(4n+4) .cover { background: #e1eee7; }
+[data-theme="dark"] .catalog article .cover { background: var(--cream); }
+[data-theme="dark"] nav img, [data-theme="dark"] .brand img { filter: brightness(0) invert(1); }
 .catalog .cover img {
   width: 60%;
   aspect-ratio: 2 / 3;
@@ -142,13 +179,13 @@ a.cover:hover { outline: 2px solid var(--green); }
   box-shadow: none;
   filter: drop-shadow(3px 6px 5px #281d1238);
 }
-.catalog strong + a { margin-top: 8px; text-decoration: underline; color: var(--green); }
+.catalog article > a:hover { text-decoration: underline; }
 #status:empty { display: none; }
 .detail { display: grid; grid-template-columns: 38% 1fr; gap: 6%; align-items: center; }
 .detail strong { display: block; font-size: 24px; }
 .detail[hidden], #cart-error:empty, #cart-status:empty { display: none; }
 .detail, .item { overflow-wrap: anywhere; }
-.detail small { display: block; color: #52645b; }
+.detail small { display: block; color: var(--muted); }
 .detail .cover, .item .cover { background: var(--cream); text-align: center; }
 .detail .cover { min-height: 250px; }
 .detail .cover img { max-height: 480px; object-fit: contain; }
@@ -157,6 +194,8 @@ a.cover:hover { outline: 2px solid var(--green); }
 .filters { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
 label { display: block; font-weight: 600; }
 input, select {
+  background: var(--surface);
+  color: var(--ink);
   width: 100%;
   padding: 12px;
   margin-top: 6px;
@@ -166,8 +205,8 @@ input, select {
 }
 button { margin-top: 14px; }
 button:disabled, input:disabled, select:disabled {
-  background: #edf0ec;
-  color: #59675f;
+  background: var(--disabled);
+  color: var(--muted);
   cursor: not-allowed;
 }
 .note { font-size: 15px; }
@@ -196,10 +235,9 @@ fieldset button { width: 100%; border: 1px solid var(--line); }
 .item p { margin: 5px 0; }
 .quantity { display: flex; align-items: center; gap: 10px; }
 .item button { margin: 0; padding: 8px 12px; min-height: 44px; min-width: 44px; }
-.item .remove { color: #963f2d; background: transparent; text-decoration: underline; }
+.item .remove { color: var(--error); background: transparent; text-decoration: underline; }
 .item .remove:hover { background: var(--cream); }
 .total { text-align: right; font-size: 20px; }
-.total strong { margin-left: 20px; color: var(--ink); }
 
 /* Responsive tasarımda aynı içerik ekran genişliğine uyarlanır.
    Medya sorguları, yer daraldığında menüyü alta alır ve sütun sayısını azaltır. */
@@ -230,7 +268,7 @@ fieldset button { width: 100%; border: 1px solid var(--line); }
   .grid { gap: 22px 12px; }
   .grid h3, .grid h2 { font-size: 18px; }
   .grid button { padding: 10px 4px; font-size: 14px; }
-  .catalog strong + a { display: flex; align-items: center; min-height: 44px; font-size: 14px; }
+
   .detail button { width: 100%; }
   .cover img { width: 72%; max-width: 220px; }
   .cover { padding: 18px 0; }
